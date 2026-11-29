@@ -551,5 +551,5 @@ ${touchSel} { touch-action: pan-y; }
 		return root.SwipeToRead;
 	}
 
-	root.SwipeToRead = { init: init, version: '1.2.0', languages: Object.keys(STRINGS), getLabels: getLabels };
+	root.SwipeToRead = { init: init, version: '1.2.1', languages: Object.keys(STRINGS), getLabels: getLabels };
 }(typeof window !== 'undefined' ? window : this));

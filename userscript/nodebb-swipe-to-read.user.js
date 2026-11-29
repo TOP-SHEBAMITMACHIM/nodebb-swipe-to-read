@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NodeBB – החלקה לסימון כנקרא
 // @namespace    nodebb-swipe-to-read
-// @version      1.2.0
+// @version      1.2.1
 // @description  בעמוד "לא נקראו" בפורום NodeBB: החלקת נושא הצידה מסמנת אותו כנקרא
 // @match        https://mitmachim.top/*
 // @homepageURL  https://github.com/TOP-SHEBAMITMACHIM/nodebb-swipe-to-read
@@ -575,7 +575,7 @@ ${touchSel} { touch-action: pan-y; }
 		return root.SwipeToRead;
 	}
 
-	root.SwipeToRead = { init: init, version: '1.2.0', languages: Object.keys(STRINGS), getLabels: getLabels };
+	root.SwipeToRead = { init: init, version: '1.2.1', languages: Object.keys(STRINGS), getLabels: getLabels };
 }(typeof window !== 'undefined' ? window : this));
 
 /* ---------- הפעלה ---------- */
