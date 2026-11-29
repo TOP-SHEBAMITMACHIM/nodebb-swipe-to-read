@@ -12,7 +12,7 @@
 | | למי | התקנה |
 |---|---|---|
 | **סקריפט משתמש** (Tampermonkey) | כל משתמש, בלי הרשאות ניהול | [התקנה בלחיצה](https://raw.githubusercontent.com/TOP-SHEBAMITMACHIM/nodebb-swipe-to-read/main/userscript/nodebb-swipe-to-read.user.js) |
-| **תוסף לשרת** | מנהל הפורום, ואז זה עובד לכל המשתמשים | [הוראות](#התקנת-התוסף-בשרת) |
+| **תוסף לשרת** | מנהל הפורום, ואז זה עובד לכל המשתמשים | `npm install nodebb-plugin-swipe-to-read` ([הוראות](#התקנת-התוסף-בשרת)) |
 
 ---
 
@@ -79,18 +79,20 @@
 
 ## התקנת התוסף בשרת
 
-צריך גישה לשרת של הפורום. התוסף נמצא בתיקייה `nodebb-plugin-swipe-to-read` שבריפו:
+צריך גישה לשרת של הפורום. התוסף מפורסם ב-npm בשם [`nodebb-plugin-swipe-to-read`](https://www.npmjs.com/package/nodebb-plugin-swipe-to-read).
+
+**דרך לוח הניהול:** **Extend ← Plugins ← Find Plugins**, מחפשים `swipe-to-read`, מתקינים, מפעילים, ואז Rebuild & Restart.
+התוסף מופיע ברשימה הזאת אחרי שמאגר התוספים של NodeBB מוסיף אותו.
+
+**דרך שורת הפקודה:**
 
 ```bash
-git clone https://github.com/TOP-SHEBAMITMACHIM/nodebb-swipe-to-read.git
 cd /path/to/nodebb
-npm install /path/to/nodebb-swipe-to-read/nodebb-plugin-swipe-to-read
+npm install nodebb-plugin-swipe-to-read
 ./nodebb activate nodebb-plugin-swipe-to-read
 ./nodebb build
 ./nodebb restart
 ```
-
-אפשר גם להפעיל את התוסף דרך לוח הניהול: **Extend ← Plugins**, ואז Rebuild & Restart.
 
 **הגדרות** (לוח הניהול ← **Plugins ← Swipe to Read**):
 
@@ -153,6 +155,8 @@ docs/screenshots/                    ← צילומי המסך של ה-README
 
 - אחרי שינוי ב-`swipe-core.js` מריצים `node build-userscript.js` כדי לעדכן את הסקריפט.
   מעלים את `version` ב-`package.json`, כדי שהעדכון האוטומטי של Tampermonkey יזהה גרסה חדשה.
+- **פרסום גרסה חדשה ב-npm:** מתוך התיקייה `nodebb-plugin-swipe-to-read` מריצים `npm publish`. צריך אימות דו-שלבי בחשבון npm.
+  התוכן של החבילה נקבע לפי `files` ב-`package.json`. ל-npm יש README נפרד באנגלית, בתיקיית התוסף.
 - **הדגמה:** פותחים בדפדפן את `demo/index.html` (עברית) או את `demo/en.html` (אנגלית). הפנייה לשרת מדומה, כך שאפשר לנסות את ההחלקה בלי פורום.
 - **אירוע:** אחרי כל סימון מופעל אירוע jQuery בשם `action:swipeToRead.marked`, עם `{ tid, row }`.
 - **API:** `window.SwipeToRead.init(options)` מקבל את ההגדרות מהטבלה למעלה. בנוסף אפשר להעביר:

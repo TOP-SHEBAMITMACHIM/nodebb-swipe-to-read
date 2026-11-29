@@ -6,18 +6,33 @@
   "keywords": [
     "nodebb",
     "plugin",
+    "nodebb-plugin",
     "unread",
     "swipe",
-    "mark-read"
+    "mark-read",
+    "mobile",
+    "gesture"
   ],
+  "author": "TOP-SHEBAMITMACHIM",
   "license": "MIT",
+  "homepage": "https://github.com/TOP-SHEBAMITMACHIM/nodebb-swipe-to-read#readme",
+  "bugs": {
+    "url": "https://github.com/TOP-SHEBAMITMACHIM/nodebb-swipe-to-read/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/TOP-SHEBAMITMACHIM/nodebb-swipe-to-read.git"
+    "url": "git+https://github.com/TOP-SHEBAMITMACHIM/nodebb-swipe-to-read.git",
+    "directory": "nodebb-plugin-swipe-to-read"
   },
-  "scripts": {
-    "build:userscript": "node ../build-userscript.js"
-  },
+  "files": [
+    "library.js",
+    "plugin.json",
+    "public/",
+    "templates/",
+    "languages/",
+    "README.md",
+    "LICENSE"
+  ],
   "nbbpm": {
     "compatibility": "^3.0.0 || ^4.0.0"
   }
