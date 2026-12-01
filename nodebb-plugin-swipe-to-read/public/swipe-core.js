@@ -18,6 +18,7 @@
 		threshold: 0.35, // חלק מרוחב השורה שצריך לגרור כדי לסמן
 		scope: 'unread', // 'unread' = רק בעמוד "לא נקראו", 'all' = כל נושא לא-נקרא בכל רשימה
 		alertTimeout: 3000, // כמה זמן (מ"ש) מוצגת ההתראה "הנושא סומן כנקרא"
+		maxAlerts: 5, // כמה התראות לכל היותר מוצגות זו מעל זו בהחלקות רצופות
 		lang: '', // ריק = לפי שפת המשתמש בפורום
 	};
 
@@ -169,8 +170,9 @@ ${touchSel} { touch-action: pan-y; }
 
 	/* ---------- הודעה – התראה רגילה של NodeBB ---------- */
 
-	let toastId = null;
-	let toastTimer = null;
+	// כל התראה עומדת בפני עצמה: החלקות רצופות מציגות התראה מעל התראה.
+	const toasts = new Map(); // id → טיימר סגירה, לפי סדר ההופעה
+	let toastSeq = 0;
 	let alertsModule; // undefined = עוד לא נטען, false = לא זמין
 
 	// מודול ההתראות של הפורום עצמו – אותו מודול שמציג "הצלחה" / "שגיאה" בכל האתר.
@@ -245,27 +247,32 @@ ${touchSel} { touch-action: pan-y; }
 		}));
 	}
 
-	function closeToast() {
-		if (!toastId) {
+	function closeToast(id) {
+		if (!toasts.has(id)) {
 			return;
 		}
-		clearTimeout(toastTimer);
-		const id = toastId;
-		toastId = null;
+		clearTimeout(toasts.get(id));
+		toasts.delete(id);
 		removeAlert(id);
 	}
 
+	function closeAllToasts() {
+		Array.from(toasts.keys()).forEach(closeToast);
+	}
+
 	function showToast(msg, type) {
-		closeToast();
 		const isError = type === 'error';
-		const id = 'swipe-to-read-' + Date.now();
+		const id = 'swipe-to-read-' + Date.now() + '-' + (++toastSeq);
 		const messageHtml = escapeHtml(msg);
-		toastId = id;
-		toastTimer = setTimeout(closeToast, options.alertTimeout);
+		toasts.set(id, setTimeout(() => closeToast(id), options.alertTimeout));
+		// לא יותר מ-maxAlerts על המסך: הישנה ביותר נסגרת
+		while (toasts.size > options.maxAlerts) {
+			closeToast(toasts.keys().next().value);
+		}
 
 		loadAlerts().then((mod) => {
-			if (toastId !== id) {
-				return; // ההודעה כבר הוחלפה/נסגרה
+			if (!toasts.has(id)) {
+				return; // ההודעה כבר נסגרה
 			}
 			const nbType = isError ? 'danger' : 'success';
 			if (mod) {
@@ -534,6 +541,7 @@ ${touchSel} { touch-action: pan-y; }
 		options = Object.assign({}, DEFAULTS, userOptions);
 		options.labels = Object.assign(getLabels(options.lang || detectLang()), userOptions.labels || {});
 		options.threshold = Math.min(0.9, Math.max(0.1, Number(options.threshold) || DEFAULTS.threshold));
+		options.maxAlerts = Math.max(1, Math.floor(Number(options.maxAlerts)) || DEFAULTS.maxAlerts);
 		api = Object.assign({}, defaultApi, userOptions.api || {});
 
 		injectCss();
@@ -546,10 +554,10 @@ ${touchSel} { touch-action: pan-y; }
 		document.addEventListener('touchmove', (e) => { if (st && st.dragging && e.cancelable) { e.preventDefault(); } }, { passive: false });
 		loadAlerts();
 		if (root.jQuery) {
-			root.jQuery(root).on('action:ajaxify.start', () => closeToast());
+			root.jQuery(root).on('action:ajaxify.start', () => closeAllToasts());
 		}
 		return root.SwipeToRead;
 	}
 
-	root.SwipeToRead = { init: init, version: '1.2.1', languages: Object.keys(STRINGS), getLabels: getLabels };
+	root.SwipeToRead = { init: init, version: '1.3.0', languages: Object.keys(STRINGS), getLabels: getLabels };
 }(typeof window !== 'undefined' ? window : this));

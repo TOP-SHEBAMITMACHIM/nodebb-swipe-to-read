@@ -10,7 +10,7 @@ Swipe an unread topic sideways to **mark it as read**, right from the topic list
 - **Clear feedback**: a green background with a check icon appears under the row. It turns solid once you pass the threshold, and phones give a short vibration.
 - **Changed your mind?** Pull back before letting go, and the row springs back into place.
 - **Fast flick**: a quick, short swipe is enough, even before the threshold.
-- **Native alert**: NodeBB's own "Success – Topic marked as read" alert.
+- **Native alert**: NodeBB's own "Success – Topic marked as read" alert. When you mark several topics in a row, the alerts stack on top of each other (up to 5) instead of replacing one another.
 - **Matches the theme**: colours, corners and fonts come from the forum's Bootstrap variables, dark mode included.
 - **18 languages**, chosen from each user's forum language: en, he, ar, fa, ru, uk, fr, de, es, it, pt, nl, pl, tr, ja, ko, zh-CN, zh-TW. Hebrew, Arabic and Persian display right to left.
 - **Doesn't fight scrolling**: vertical movement scrolls as usual, and swipes that start at the screen edge are left to Android's back gesture.
